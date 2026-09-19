@@ -3,6 +3,8 @@ import { customElement, property } from "lit/decorators.js";
 import { HexElement } from "../shared/base.js";
 import "./hex-icon.js";
 
+export type HexChipColor = "secondary" | "success" | "warning" | "danger";
+
 // Generic chip used for filters, selections, removable tokens. For tag-cloud
 // category coloring, use <hex-tag> instead.
 
@@ -33,16 +35,34 @@ export class HexChip extends HexElement {
         border: 1px solid var(--hex-bg-active);
         color: var(--hex-fg-1);
         line-height: 1;
+        --_hex-chip-color: var(--hex-color-secondary);
         transition:
           background var(--hex-dur-fast) var(--hex-ease),
           color var(--hex-dur-fast) var(--hex-ease),
           border-color var(--hex-dur-fast) var(--hex-ease);
+      }
+      :host([color="success"]) {
+        --_hex-chip-color: var(--hex-color-success);
+      }
+      :host([color="warning"]) {
+        --_hex-chip-color: var(--hex-color-warning);
+      }
+      :host([color="danger"]) {
+        --_hex-chip-color: var(--hex-color-danger);
+      }
+      :host([color]) {
+        background: color-mix(in oklch, var(--_hex-chip-color) 14%, transparent);
+        border-color: color-mix(in oklch, var(--_hex-chip-color) 40%, transparent);
+        color: var(--_hex-chip-color);
       }
       :host([interactive]) {
         cursor: pointer;
       }
       :host([interactive]:hover) {
         background: var(--hex-bg-active);
+      }
+      :host([color][interactive]:hover) {
+        background: color-mix(in oklch, var(--_hex-chip-color) 24%, transparent);
       }
       :host([active]) {
         background: rgba(232, 196, 70, 0.16);
@@ -64,6 +84,7 @@ export class HexChip extends HexElement {
     `,
   ];
 
+  @property({ type: String, reflect: true }) color?: HexChipColor;
   @property({ type: Boolean, reflect: true }) active = false;
   @property({ type: Boolean, reflect: true }) pill = false;
   @property({ type: Boolean, reflect: true }) removable = false;

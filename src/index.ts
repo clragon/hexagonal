@@ -88,6 +88,7 @@ export { HexCard } from "./components/hex-card.js";
 export { HexCheckbox } from "./components/hex-checkbox.js";
 export { HexChexagon } from "./components/hex-chexagon.js";
 export { HexChip } from "./components/hex-chip.js";
+export type { HexChipColor } from "./components/hex-chip.js";
 export { HexCode } from "./components/hex-code.js";
 export { HexDialog } from "./components/hex-dialog.js";
 export type { HexDialogSize } from "./components/hex-dialog.js";

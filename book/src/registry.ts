@@ -520,7 +520,7 @@ export const components: ComponentEntry[] = [
     title: "Chip",
     group: "Tokens",
     previewHeight: 120,
-    description: "Generic inline chip for filter tokens, removable selections, and small status pills.",
+    description: "Generic inline chip for filter tokens, removable selections, and state labels.",
     defaultSlot: "filter: errors",
     usage: [
       {
@@ -531,8 +531,19 @@ export const components: ComponentEntry[] = [
         text: "Add **removable** when the chip represents something the reader added and can take back, such as an applied filter.",
         demo: '<div style="display:flex;gap:6px"><hex-chip removable pill>status:open</hex-chip><hex-chip removable pill>owner:ada</hex-chip></div>',
       },
+      {
+        text: "Set **color** where the state carries a verdict: **success** for a settled outcome, **warning** for something still in flight, **danger** for a failure. A state that carries no verdict, such as a draft, reads better uncoloured.",
+        demo: '<div style="display:flex;gap:6px;flex-wrap:wrap"><hex-chip pill color="success">Approved</hex-chip><hex-chip pill color="warning">Pending</hex-chip><hex-chip pill color="danger">Deleted</hex-chip><hex-chip pill>Draft</hex-chip></div>',
+      },
     ],
     props: [
+      {
+        name: "color",
+        kind: "select",
+        options: ["", "secondary", "success", "warning", "danger"],
+        default: "",
+        description: "Tints background, border and text for a chip that reports state.",
+      },
       { name: "active", kind: "boolean", default: false },
       { name: "pill", kind: "boolean", default: false, description: "Switch to fully rounded shape." },
       { name: "removable", kind: "boolean", default: false },
