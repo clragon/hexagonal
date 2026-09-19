@@ -452,7 +452,7 @@ export const components: ComponentEntry[] = [
       <hex-radio value="internal" disabled>Internal (disabled)</hex-radio>`,
     usage: [
       {
-        text: "Use a radio group when the options are few and worth comparing side by side. Every option stays visible, which is the whole advantage over a select.",
+        text: "Use a radio group when the options are few and worth comparing side by side. Every option stays visible without a click.",
         demo: '<hex-radio-group label="Visibility" name="vis" value="team"><hex-radio value="private">Private</hex-radio><hex-radio value="team">Team</hex-radio><hex-radio value="public">Public</hex-radio></hex-radio-group>',
       },
       {
@@ -524,7 +524,7 @@ export const components: ComponentEntry[] = [
     defaultSlot: "filter: errors",
     usage: [
       {
-        text: "Use a chip for a filter or a selection the reader can act on. Use **tag** instead for category-coloured metadata, which is read rather than toggled.",
+        text: "Use a chip for a filter or a selection the reader can act on. Use **tag** instead for category-coloured metadata such as an artist or a species.",
         demo: '<div style="display:flex;gap:6px"><hex-chip interactive>All</hex-chip><hex-chip interactive active>Pending</hex-chip><hex-chip interactive>Approved</hex-chip></div>',
       },
       {
@@ -771,7 +771,7 @@ export const components: ComponentEntry[] = [
     defaultSlot: "⌘K",
     usage: [
       {
-        text: "Use it for keys the reader is meant to press. Write them as they appear on the keyboard, and give each key its own element so the separator is yours to choose.",
+        text: "Use it for keys the reader is meant to press. Write them as they appear on the keyboard, and wrap one key per element, with the separator left as plain text between them.",
         demo: '<span>Press <hex-kbd>Ctrl</hex-kbd> + <hex-kbd>K</hex-kbd> to search, or <hex-kbd>Esc</hex-kbd> to dismiss.</span>',
       },
     ],
@@ -822,7 +822,7 @@ export const components: ComponentEntry[] = [
         demo: '<div style="display:flex;gap:12px;flex-wrap:wrap"><hex-username>member</hex-username><hex-username role-color="moderator">moderator</hex-username><hex-username role-color="admin">admin</hex-username><hex-username role-color="former-staff">former staff</hex-username></div>',
       },
       {
-        text: "**blocked** strikes the name through, which is the one state readers must not miss. Add **verified** where the account has been confirmed.",
+        text: "**blocked** strikes the name through. Add **verified** where the account has been confirmed.",
         demo: '<div style="display:flex;gap:12px;flex-wrap:wrap"><hex-username role-color="blocked">blocked_user</hex-username><hex-username role-color="member" verified>verified_user</hex-username></div>',
       },
     ],
@@ -937,7 +937,7 @@ export const components: ComponentEntry[] = [
     description: "A timestamp written the way a reader thinks about it.",
     usage: [
       {
-        text: "Leave it on **relative** where the reader cares how long ago something happened, which is most of the time. Switch to **datetime** or **date** where the exact moment is the point, such as a record someone will quote back.",
+        text: "Leave it on **relative** where the reader cares how long ago something happened. Switch to **datetime** or **date** where the exact moment is the point, such as a record someone will quote back.",
         demo: '<div style="display:flex;flex-direction:column;gap:6px"><span>Uploaded <hex-time datetime="2026-09-14T09:12:00Z"></hex-time></span><span>Uploaded <hex-time format="datetime" datetime="2026-09-14T09:12:00Z"></hex-time></span></div>',
       },
       {
@@ -1064,7 +1064,7 @@ export const components: ComponentEntry[] = [
         demo: '<div style="height:160px"><hex-error heading="Something went wrong :(" style="height:100%">Please inform us about this issue.</hex-error></div>',
       },
       {
-        text: "Keep **crash** for a failure nobody expected, where the reader can do little beyond reporting it. The stripes claim the whole region, which is what separates a broken panel from one that happens to be empty.",
+        text: "Keep **crash** for a failure nobody expected, where the reader can do little beyond reporting it. The stripes claim the whole region.",
         demo: '<div style="height:150px"><hex-error heading="Something went wrong :(" style="height:100%">Please inform us about this issue.</hex-error></div>',
       },
       {
