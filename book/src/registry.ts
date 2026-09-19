@@ -763,22 +763,6 @@ export const components: ComponentEntry[] = [
     ],
   },
   {
-    tag: "hex-status-pill",
-    title: "Status pill",
-    group: "Tokens",
-    previewHeight: 120,
-    description: "Says at a glance whether something is healthy, busy or broken.",
-    usage: [
-      {
-        text: "Use it for the state of a system, not the outcome of an action. The label is fixed per status so the same state always reads the same way across views.",
-        demo: '<div style="display:flex;gap:8px;flex-wrap:wrap"><hex-status-pill status="healthy"></hex-status-pill><hex-status-pill status="degraded"></hex-status-pill><hex-status-pill status="failing"></hex-status-pill><hex-status-pill status="idle"></hex-status-pill></div>',
-      },
-    ],
-    props: [
-      { name: "status", kind: "select", options: ["healthy", "degraded", "failing", "idle"], default: "healthy" },
-    ],
-  },
-  {
     tag: "hex-kbd",
     title: "Keyboard hint",
     group: "Tokens",
@@ -921,7 +905,7 @@ export const components: ComponentEntry[] = [
       },
       {
         text: "Use the **trailing** slot for a count or a status, so the heading says how much is hidden before anyone opens it.",
-        demo: '<div style="width:340px"><hex-section><span slot="heading">Advanced</span><hex-status-pill slot="trailing" status="idle"></hex-status-pill>Options most readers never change.</hex-section></div>',
+        demo: '<div style="width:340px"><hex-section><span slot="heading">Advanced</span><hex-chip slot="trailing" pill>Idle</hex-chip>Options most readers never change.</hex-section></div>',
       },
     ],
     props: [{ name: "open", kind: "boolean", default: true }],

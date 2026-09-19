@@ -47,7 +47,7 @@ with the font installed.
 | Form | [`hex-autocomplete`][autocomplete] [`hex-button`][button] [`hex-checkbox`][checkbox] [`hex-input`][input] [`hex-radio-group`][radio-group] [`hex-radio`][radio-group] [`hex-select`][select] [`hex-option`][select] [`hex-switch`][switch] [`hex-textarea`][textarea] |
 | Overlay | [`hex-menu`][menu] [`hex-menu-item`][menu] [`hex-popover`][popover] [`hex-tooltip`][tooltip] |
 | Content | [`hex-alert`][alert] [`hex-code`][code] [`hex-markup`][markup] [`hex-quote`][quote] [`hex-spoiler`][spoiler] |
-| Tokens | [`hex-chip`][chip] [`hex-kbd`][kbd] [`hex-status-pill`][status-pill] [`hex-tag`][tag] |
+| Tokens | [`hex-chip`][chip] [`hex-kbd`][kbd] [`hex-tag`][tag] |
 | User | [`hex-avatar`][avatar] [`hex-username`][username] |
 | Brand | [`hex-chexagon`][chexagon] [`hex-icon`][icon] |
 
@@ -76,7 +76,6 @@ with the font installed.
 [skeleton]: https://clragon.github.io/hexagonal/#skeleton
 [spinner]: https://clragon.github.io/hexagonal/#spinner
 [spoiler]: https://clragon.github.io/hexagonal/#spoiler
-[status-pill]: https://clragon.github.io/hexagonal/#status-pill
 [switch]: https://clragon.github.io/hexagonal/#switch
 [tag]: https://clragon.github.io/hexagonal/#tag
 [textarea]: https://clragon.github.io/hexagonal/#textarea

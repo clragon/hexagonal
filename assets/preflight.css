@@ -400,13 +400,6 @@ hex-spoiler:not(:defined) {
   display: inline;
 }
 
-hex-status-pill:not(:defined) {
-  display: inline-flex;
-  vertical-align: middle;
-  visibility: hidden;
-  min-height: 17px;
-}
-
 hex-switch:not(:defined) {
   display: inline-flex;
   vertical-align: middle;
