@@ -535,6 +535,14 @@ export const components: ComponentEntry[] = [
         text: "Set **color** where the state carries a verdict: **success** for a settled outcome, **warning** for something still in flight, **danger** for a failure. A state that carries no verdict, such as a draft, reads better uncoloured.",
         demo: '<div style="display:flex;gap:6px;flex-wrap:wrap"><hex-chip pill color="success">Approved</hex-chip><hex-chip pill color="warning">Pending</hex-chip><hex-chip pill color="danger">Deleted</hex-chip><hex-chip pill>Draft</hex-chip></div>',
       },
+      {
+        text: "Put an icon, an avatar or a status dot in the **lead** slot. A dot drawn with `currentColor` picks up the chip's tint.",
+        demo: '<div style="display:flex;gap:6px;flex-wrap:wrap"><hex-chip pill color="success"><span slot="lead" style="width:6px;height:6px;border-radius:999px;background:currentColor"></span>Live</hex-chip><hex-chip pill><hex-icon slot="lead" name="clock" size="12"></hex-icon>2 days left</hex-chip><hex-chip pill color="danger"><hex-icon slot="lead" name="lock" size="12"></hex-icon>Locked</hex-chip></div>',
+      },
+      {
+        text: "Put a count, a badge or a shortcut in the **trailing** slot. It sits between the label and the remove button, which stays at the edge.",
+        demo: '<div style="display:flex;gap:6px;flex-wrap:wrap"><hex-chip pill>rowan<span slot="trailing" style="color:var(--hex-fg-2)">128</span></hex-chip><hex-chip pill removable>canine<span slot="trailing" style="color:var(--hex-fg-2)">512</span></hex-chip></div>',
+      },
     ],
     props: [
       {

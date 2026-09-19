@@ -97,7 +97,9 @@ export class HexChip extends HexElement {
 
   override render() {
     return html`
+      <slot name="lead"></slot>
       <slot></slot>
+      <slot name="trailing"></slot>
       ${this.removable
         ? html`<span class="remove" part="remove" @click=${this.onRemove}
             ><hex-icon name="close" size="11"></hex-icon
