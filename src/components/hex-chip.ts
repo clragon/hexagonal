@@ -1,5 +1,5 @@
 import { html, css, nothing } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 import { HexElement } from "../shared/base.js";
 import "./hex-icon.js";
 
@@ -73,13 +73,28 @@ export class HexChip extends HexElement {
         border-radius: var(--hex-radius-pill);
       }
       .remove {
-        cursor: pointer;
+        appearance: none;
         display: inline-flex;
         align-items: center;
+        align-self: stretch;
+        margin: -6px -11px -6px -6px;
+        padding: 0 11px 0 6px;
+        border: 0;
+        border-radius: inherit;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
         opacity: 0.7;
+        transition: opacity var(--hex-dur-fast) var(--hex-ease);
       }
       .remove:hover {
         opacity: 1;
+      }
+      .remove:focus-visible {
+        outline: none;
+        opacity: 1;
+        box-shadow: var(--hex-shadow-focus);
       }
     `,
   ];
@@ -90,6 +105,18 @@ export class HexChip extends HexElement {
   @property({ type: Boolean, reflect: true }) removable = false;
   @property({ type: Boolean, reflect: true }) interactive = false;
 
+  @state() private label = "";
+
+  private onLabelSlot = (e: Event) => {
+    const slot = e.target as HTMLSlotElement;
+    this.label = slot
+      .assignedNodes({ flatten: true })
+      .map((node) => node.textContent ?? "")
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim();
+  };
+
   private onRemove = (e: Event) => {
     e.stopPropagation();
     this.dispatchEvent(new CustomEvent("hex-remove", { bubbles: true, composed: true }));
@@ -98,12 +125,18 @@ export class HexChip extends HexElement {
   override render() {
     return html`
       <slot name="lead"></slot>
-      <slot></slot>
+      <slot @slotchange=${this.onLabelSlot}></slot>
       <slot name="trailing"></slot>
       ${this.removable
-        ? html`<span class="remove" part="remove" @click=${this.onRemove}
-            ><hex-icon name="close" size="11"></hex-icon
-          ></span>`
+        ? html`<button
+            type="button"
+            class="remove"
+            part="remove"
+            aria-label=${this.label ? `Remove ${this.label}` : "Remove"}
+            @click=${this.onRemove}
+          >
+            <hex-icon name="close" size="11"></hex-icon>
+          </button>`
         : nothing}
     `;
   }
