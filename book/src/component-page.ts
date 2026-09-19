@@ -152,9 +152,6 @@ export class ComponentPage extends LitElement {
     .usage-demo {
       padding: 24px 20px;
       border-radius: 4px;
-      background-color: var(--hex-bg-page);
-      background-image: var(--hex-tile);
-      background-repeat: repeat;
       position: relative;
       color: var(--hex-fg-1);
       font-family: var(--hex-font-family);
@@ -163,6 +160,32 @@ export class ComponentPage extends LitElement {
       align-items: center;
       justify-content: center;
       gap: 12px;
+    }
+    .usage-demo.surface-card {
+      background-color: var(--hex-bg-card);
+      isolation: isolate;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    .usage-demo.surface-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: inherit;
+      background-image: var(--hex-texture);
+      background-repeat: repeat;
+      -webkit-mask-image: var(--hex-texture-mask);
+      mask-image: var(--hex-texture-mask);
+    }
+    .usage-demo.surface-page {
+      background-color: var(--hex-bg-page);
+      background-image: var(--hex-tile);
+      background-repeat: repeat;
+    }
+    .usage-demo.surface-empty {
+      padding: 0;
+      background: transparent;
     }
   `;
 
@@ -218,7 +241,11 @@ export class ComponentPage extends LitElement {
               (u) => html`
                 <div class="usage-block">
                   <p class="usage-text">${unsafeHTML(md(u.text))}</p>
-                  ${u.demo ? html`<div class="usage-demo">${unsafeHTML(u.demo)}</div>` : nothing}
+                  ${u.demo
+                    ? html`<div class="usage-demo surface-${u.surface ?? "card"}">
+                        ${unsafeHTML(u.demo)}
+                      </div>`
+                    : nothing}
                 </div>
               `,
             )}

@@ -40,6 +40,7 @@ export interface UsageExample {
   text: string;
   /** Optional live demo markup rendered below the text. */
   demo?: string;
+  surface?: PreviewSurface;
 }
 
 export interface ComponentEntry {
@@ -118,10 +119,12 @@ export const components: ComponentEntry[] = [
       {
         text: "Group content that belongs together on one surface. A card is the default home for content, so reach for it before inventing a container.",
         demo: '<hex-card style="padding:14px;max-width:320px">Content on the standard surface.</hex-card>',
+        surface: "page",
       },
       {
         text: "Use **dense** in lists and rows where full padding wastes vertical space, and **flat** when a card sits inside another card and a second shadow would muddy the stack.",
         demo: '<div style="display:flex;gap:10px"><hex-card dense style="padding:10px">Dense</hex-card><hex-card flat style="padding:10px">Flat</hex-card></div>',
+        surface: "page",
       },
     ],
     props: [
