@@ -138,7 +138,7 @@ registerIcon("blip", svg`<circle cx="12" cy="12" r="8" />`);
 
 ```sh
 npm install
-npm run dev             # book at http://localhost:47312, rebuilt on change
+npm run dev             # book at http://localhost:4731, rebuilt on change
 npm run build           # dist bundles, types, fonts.css, preflight.css, book.js
 npm run verify          # fmt, lint, types, preflight freshness
 npm run preflight       # regenerate assets/preflight.css from component metadata

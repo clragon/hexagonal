@@ -6,7 +6,7 @@ import { dirname } from "node:path";
 import { liveReload } from "./livereload.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const PORT = 47312; // arbitrary, avoid 3000/8080 etc.
+const PORT = 4731; // arbitrary, avoid 3000/8080 etc.
 
 const reload = liveReload(root);
 
