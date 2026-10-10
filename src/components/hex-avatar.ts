@@ -148,7 +148,7 @@ export class HexAvatar extends HexElement {
         ? html`<img
             part="image"
             src=${this.src}
-            alt=${this.alt}
+            alt=""
             @error=${() => {
               this.failed = true;
             }}
@@ -166,7 +166,15 @@ export class HexAvatar extends HexElement {
           aria-label=${ifDefined(this.alt || this.name || undefined)}
           >${inside}</a
         >`
-      : html`<div class="sq" part="sq" style=${box}>${inside}</div>`;
+      : html`<div
+          class="sq"
+          part="sq"
+          style=${box}
+          role=${ifDefined(this.alt ? "img" : undefined)}
+          aria-label=${ifDefined(this.alt || undefined)}
+        >
+          ${inside}
+        </div>`;
   }
 }
 

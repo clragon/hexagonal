@@ -67,6 +67,18 @@ test("a new src gets another chance after a failure", async () => {
   expect(el.renderRoot.querySelector("img")).not.toBe(null);
 });
 
+test("alt names the avatar whether or not its image loads", async () => {
+  for (const src of ["", PIXEL, "/does-not-exist.png"]) {
+    const el = await mount(
+      `<hex-avatar name="rowan" alt="rowan's avatar" src="${src}"></hex-avatar>`,
+    );
+    await tick(120);
+    await el.updateComplete;
+    expect(box(el).getAttribute("role")).toBe("img");
+    expect(box(el).getAttribute("aria-label")).toBe("rowan's avatar");
+  }
+});
+
 test("href turns the avatar into a real anchor", async () => {
   const el = await mount(`<hex-avatar name="rowan" href="/users/rowan"></hex-avatar>`);
   const anchor = box(el) as HTMLAnchorElement;
