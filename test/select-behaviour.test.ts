@@ -1,6 +1,7 @@
 import { afterEach, expect, test } from "vitest";
 import "../src/components/hex-select.js";
 import type { HexSelect } from "../src/components/hex-select.js";
+import type { HexOption } from "../src/components/hex-option.js";
 
 const mounted: HexSelect[] = [];
 
@@ -23,6 +24,8 @@ async function select(inner: string, props: Partial<HexSelect> = {}) {
 }
 
 const REGIONS = `<option value="eu">Europe</option><option value="us">North America</option><option value="ap">Asia Pacific</option>`;
+
+const RICH = `<hex-option value="eu" label="Europe"></hex-option><hex-option value="us" label="North America"></hex-option><hex-option value="ap" label="Asia Pacific"></hex-option>`;
 
 const trigger = (el: HexSelect) => el.renderRoot.querySelector("button") as HTMLButtonElement;
 const shownValue = (el: HexSelect) =>
@@ -76,15 +79,17 @@ test("opening an already-chosen select highlights the current choice", async () 
 });
 
 test("enter commits the highlighted option and closes", async () => {
-  const el = await select(REGIONS);
-  key(el, "ArrowDown");
-  await tick(20);
-  key(el, "ArrowDown");
-  key(el, "Enter");
-  await tick(20);
+  for (const inner of [REGIONS, RICH]) {
+    const el = await select(inner);
+    key(el, "ArrowDown");
+    await tick(20);
+    key(el, "ArrowDown");
+    key(el, "Enter");
+    await tick(20);
 
-  expect(el.value).toBe("us");
-  expect(trigger(el).getAttribute("aria-expanded")).toBe("false");
+    expect(el.value).toBe("us");
+    expect(trigger(el).getAttribute("aria-expanded")).toBe("false");
+  }
 });
 
 test("committing a choice announces it once with the new value", async () => {
@@ -194,32 +199,98 @@ test("a plain option carries its value, text and disabled state", async () => {
   expect(option.hasAttribute("disabled")).toBe(true);
 });
 
-test("rich option children are used in place of plain options", async () => {
+test("rich options are shown as themselves in place of plain options", async () => {
   const el = await select(
     `<hex-option value="wolf" label="Grey wolf"></hex-option><option value="fox">Fox</option>`,
   );
-  const options = el.renderRoot.querySelectorAll("hex-option");
+  trigger(el).click();
+  await tick(20);
 
-  expect(options).toHaveLength(1);
-  expect(options[0]!.getAttribute("label")).toBe("Grey wolf");
+  const listbox = el.renderRoot.querySelector("hex-listbox")!;
+  expect(listbox.options).toEqual([el.querySelector("hex-option")]);
+  expect(el.querySelector("hex-option")!.getBoundingClientRect().height).toBeGreaterThan(0);
+  expect(el.querySelector("option")!.getBoundingClientRect().height).toBe(0);
+});
+
+test("a rich option labels the field whether set by attribute or property", async () => {
+  const fromAttributes = await select(`<hex-option value="wolf" label="Grey wolf"></hex-option>`, {
+    value: "wolf",
+  });
+  const rich = document.createElement("hex-option") as HexOption;
+  Object.assign(rich, { value: "wolf", label: "Grey wolf" });
+  const fromProperties = await select("", { value: "wolf" });
+  fromProperties.append(rich);
+  await tick(20);
+  await fromProperties.updateComplete;
+
+  expect(shownValue(fromAttributes)).toBe("Grey wolf");
+  expect(shownValue(fromProperties)).toBe("Grey wolf");
+});
+
+test("a rich option changed after mount is picked up", async () => {
+  const el = await select(`<hex-option value="wolf" label="Grey wolf"></hex-option>`, {
+    value: "wolf",
+  });
+  el.querySelector("hex-option")!.label = "Timber wolf";
+  await tick(20);
+  await el.updateComplete;
+
+  expect(shownValue(el)).toBe("Timber wolf");
+});
+
+test("trailing content stays out of the label", async () => {
+  const el = await select(
+    `<hex-option value="wolf">Grey wolf<span slot="trailing">12 ms</span></hex-option>`,
+    { value: "wolf" },
+  );
+
+  expect(shownValue(el)).toBe("Grey wolf");
+});
+
+test("clicking a rich option commits it", async () => {
+  const el = await select(RICH);
+  trigger(el).click();
+  await tick(20);
+  el.querySelectorAll("hex-option")[1]!.click();
+  await tick(20);
+
+  expect(el.value).toBe("us");
+  expect(trigger(el).getAttribute("aria-expanded")).toBe("false");
+});
+
+test("the select leaves the ids of rich options alone", async () => {
+  const el = await select(RICH);
+  key(el, "ArrowDown");
+  await tick(20);
+
+  const listbox = el.renderRoot.querySelector("hex-listbox")!;
+  expect(listbox.activeOption).toBe(el.querySelector("hex-option"));
+  expect(el.querySelector("hex-option")!.hasAttribute("id")).toBe(false);
 });
 
 test("the trigger points at the option it has highlighted", async () => {
-  const el = await select(REGIONS);
-  key(el, "ArrowDown");
-  await tick(20);
+  for (const inner of [REGIONS, RICH]) {
+    const el = await select(inner);
+    key(el, "ArrowDown");
+    await tick(20);
+    key(el, "ArrowDown");
+    await tick(20);
 
-  const id = trigger(el).getAttribute("aria-activedescendant");
-  expect(id).toBeTruthy();
-  expect((el.renderRoot as ShadowRoot).getElementById(id as string)).not.toBeNull();
+    const listbox = el.renderRoot.querySelector("hex-listbox")!;
+    expect(listbox.activeOption?.value).toBe("us");
+    expect(trigger(el).ariaActiveDescendantElement).toBe(listbox.activeOption);
+  }
 });
 
 test("the highlight pointer is dropped when the list closes", async () => {
-  const el = await select(REGIONS);
-  key(el, "ArrowDown");
-  await tick(20);
-  key(el, "Escape");
-  await tick(20);
+  for (const inner of [REGIONS, RICH]) {
+    const el = await select(inner);
+    key(el, "ArrowDown");
+    await tick(20);
+    expect(trigger(el).ariaActiveDescendantElement).not.toBe(null);
+    key(el, "Escape");
+    await tick(20);
 
-  expect(trigger(el).hasAttribute("aria-activedescendant")).toBe(false);
+    expect(trigger(el).ariaActiveDescendantElement).toBe(null);
+  }
 });

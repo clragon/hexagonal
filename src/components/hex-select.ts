@@ -78,6 +78,9 @@ export class HexSelect extends HexFieldElement {
         bottom: 0;
         left: 10px;
       }
+      ::slotted(:not(hex-option)) {
+        display: none;
+      }
       hex-popover::part(surface) {
         min-width: var(--_hex-select-width, 12rem);
       }
@@ -88,8 +91,9 @@ export class HexSelect extends HexFieldElement {
   @property({ type: String }) placeholder = "";
 
   @state() private opts: OptionData[] = [];
+  @state() private rich = false;
   @state() private expanded = false;
-  @state() private activeId?: string;
+  @state() private activeOption: HexOption | null = null;
 
   @query(".control") private _button!: HTMLButtonElement;
   @query(".field") private _field!: HTMLElement;
@@ -115,7 +119,12 @@ export class HexSelect extends HexFieldElement {
     super.connectedCallback();
     this.syncOptions();
     this.observer = new MutationObserver(() => this.syncOptions());
-    this.observer.observe(this, { childList: true, subtree: true, characterData: true });
+    this.observer.observe(this, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributeFilter: ["value", "label", "disabled", "slot"],
+    });
   }
 
   override disconnectedCallback(): void {
@@ -137,11 +146,12 @@ export class HexSelect extends HexFieldElement {
 
   private syncOptions(): void {
     const rich = Array.from(this.querySelectorAll<HexOption>("hex-option"));
-    if (rich.length) {
+    this.rich = rich.length > 0;
+    if (this.rich) {
       this.opts = rich.map((opt) => ({
-        value: opt.getAttribute("value") ?? "",
-        label: opt.getAttribute("label") ?? (opt.textContent ?? "").trim(),
-        disabled: opt.hasAttribute("disabled"),
+        value: opt.value,
+        label: opt.text,
+        disabled: opt.disabled,
       }));
       return;
     }
@@ -171,14 +181,14 @@ export class HexSelect extends HexFieldElement {
       if (focus === "last") listbox.last();
       else if (focus === "first" || !this.value) listbox.first();
       else listbox.activateByValue(this.value);
-      this.activeId = listbox.activeDescendant;
+      this.activeOption = listbox.activeOption;
     })();
   }
 
   private close(refocus = true): void {
     if (!this.expanded) return;
     this.expanded = false;
-    this.activeId = undefined;
+    this.activeOption = null;
     this._popover?.hide();
     this._listbox?.clearActive();
     if (refocus) this._button?.focus();
@@ -211,7 +221,7 @@ export class HexSelect extends HexFieldElement {
         void (async () => {
           await this.updateComplete;
           this._listbox?.typeahead(e.key);
-          this.activeId = this._listbox?.activeDescendant;
+          this.activeOption = this._listbox?.activeOption ?? null;
         })();
       }
       return;
@@ -222,22 +232,22 @@ export class HexSelect extends HexFieldElement {
       case "ArrowDown":
         e.preventDefault();
         listbox.move(1);
-        this.activeId = listbox.activeDescendant;
+        this.activeOption = listbox.activeOption;
         break;
       case "ArrowUp":
         e.preventDefault();
         listbox.move(-1);
-        this.activeId = listbox.activeDescendant;
+        this.activeOption = listbox.activeOption;
         break;
       case "Home":
         e.preventDefault();
         listbox.first();
-        this.activeId = listbox.activeDescendant;
+        this.activeOption = listbox.activeOption;
         break;
       case "End":
         e.preventDefault();
         listbox.last();
-        this.activeId = listbox.activeDescendant;
+        this.activeOption = listbox.activeOption;
         break;
       case "Enter":
       case " ":
@@ -255,7 +265,7 @@ export class HexSelect extends HexFieldElement {
       default:
         if (e.key.length === 1 && /\S/.test(e.key)) {
           listbox.typeahead(e.key);
-          this.activeId = listbox.activeDescendant;
+          this.activeOption = listbox.activeOption;
         }
         break;
     }
@@ -263,7 +273,7 @@ export class HexSelect extends HexFieldElement {
 
   private readonly onListboxActivate = (e: Event): void => {
     e.stopPropagation();
-    this.activeId = this._listbox?.activeDescendant;
+    this.activeOption = this._listbox?.activeOption ?? null;
   };
 
   private readonly onListboxSelect = (e: Event): void => {
@@ -280,7 +290,7 @@ export class HexSelect extends HexFieldElement {
   private readonly onPopoverClose = (): void => {
     if (this.expanded) {
       this.expanded = false;
-      this.activeId = undefined;
+      this.activeOption = null;
     }
   };
 
@@ -304,7 +314,7 @@ export class HexSelect extends HexFieldElement {
           aria-haspopup="listbox"
           aria-expanded=${this.expanded ? "true" : "false"}
           aria-controls="listbox"
-          aria-activedescendant=${ifDefined(this.activeId)}
+          .ariaActiveDescendantElement=${this.activeOption}
           aria-describedby=${ifDefined(this.describedBy)}
           aria-invalid=${this.error ? "true" : "false"}
           aria-labelledby=${ifDefined(this.label ? "label trigger" : undefined)}
@@ -350,11 +360,18 @@ export class HexSelect extends HexFieldElement {
           @hex-activate=${this.onListboxActivate}
           @hex-select=${this.onListboxSelect}
         >
-          ${this.opts.map(
-            (o) => html`
-              <hex-option value=${o.value} label=${o.label} ?disabled=${o.disabled}></hex-option>
-            `,
-          )}
+          ${this.rich
+            ? nothing
+            : this.opts.map(
+                (o) => html`
+                  <hex-option
+                    value=${o.value}
+                    label=${o.label}
+                    ?disabled=${o.disabled}
+                  ></hex-option>
+                `,
+              )}
+          <slot></slot>
         </hex-listbox>
       </hex-popover>
       ${this.renderMessage()}

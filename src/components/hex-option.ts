@@ -65,7 +65,7 @@ export class HexOption extends HexElement {
   ];
 
   @property({ type: String, reflect: true }) value = "";
-  @property({ type: String }) label = "";
+  @property({ type: String, reflect: true }) label = "";
   @property({ type: String }) match = "";
   @property({ type: Boolean, reflect: true }) disabled = false;
   @property({ type: Boolean, reflect: true }) selected = false;
@@ -91,7 +91,15 @@ export class HexOption extends HexElement {
   }
 
   get text(): string {
-    return this.label || this.textContent?.trim() || this.value;
+    return this.label || this.slottedText || this.value;
+  }
+
+  private get slottedText(): string {
+    return Array.from(this.childNodes)
+      .filter((node) => !(node instanceof Element && node.hasAttribute("slot")))
+      .map((node) => node.textContent ?? "")
+      .join("")
+      .trim();
   }
 
   private highlighted(text: string): TemplateResult | string {

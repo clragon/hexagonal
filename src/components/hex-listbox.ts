@@ -63,7 +63,15 @@ export class HexListbox extends HexElement {
   }
 
   get options(): HexOption[] {
-    return Array.from(this.querySelectorAll<HexOption>("hex-option"));
+    const slot = this.renderRoot?.querySelector("slot");
+    if (!slot) return Array.from(this.querySelectorAll<HexOption>("hex-option"));
+    return slot
+      .assignedElements({ flatten: true })
+      .flatMap((el) =>
+        el.localName === "hex-option"
+          ? [el as HexOption]
+          : Array.from(el.querySelectorAll<HexOption>("hex-option")),
+      );
   }
 
   get activeOption(): HexOption | null {
@@ -186,7 +194,9 @@ export class HexListbox extends HexElement {
     const options = this.options;
     this.count = options.length;
     options.forEach((option, index) => {
-      if (!option.id) option.id = `${this.id}-o${index}`;
+      if (!option.id && option.getRootNode() === this.getRootNode()) {
+        option.id = `${this.id}-o${index}`;
+      }
     });
     if (this.activeIndex >= options.length) this.activeIndex = options.length - 1;
     this.syncActive();

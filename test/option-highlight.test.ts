@@ -116,6 +116,13 @@ test("text falls back through label, slotted content, then value", async () => {
   mounted.push(slotted);
   await slotted.updateComplete;
   expect(slotted.text).toBe("S");
+
+  const trailing = document.createElement("hex-option") as HexOption;
+  trailing.innerHTML = `S<span slot="trailing">12</span>`;
+  document.body.append(trailing);
+  mounted.push(trailing);
+  await trailing.updateComplete;
+  expect(trailing.text).toBe("S");
 });
 
 test("selected and disabled are mirrored to aria for assistive tech", async () => {
