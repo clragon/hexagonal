@@ -844,7 +844,8 @@ export const components: ComponentEntry[] = [
       <a class="dtext-link dtext-artist-id-link" href="#">artist page</a>, or the
       <a class="dtext-link dtext-external-link" href="#">upstream wiki</a>.</p>
       <ul><li>First item</li><li>Second, with <span class="inline-code">inline code</span></li></ul>
-      <blockquote>Quoted guidance from a staff member.</blockquote>
+      <hex-quote><p>Quoted guidance from a staff member.</p><p>It runs over two paragraphs.</p></hex-quote>
+      <p>The reply picks up after the quote.</p>
     `,
     description: "Scopes typography for rendered DText. Styles the markup rather than replacing it.",
     usage: [

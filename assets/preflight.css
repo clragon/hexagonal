@@ -291,7 +291,7 @@ hex-quote:not(:defined) {
   display: block;
   visibility: hidden;
   min-height: 24px;
-  padding: 12px 14px;
+  padding: 8px 12px;
 }
 
 hex-radio:not(:defined) {

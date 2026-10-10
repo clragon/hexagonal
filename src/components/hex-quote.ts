@@ -11,7 +11,7 @@ export type HexQuoteVariant = "default" | "alt";
 @customElement("hex-quote")
 export class HexQuote extends HexElement {
   static preflight = {
-    base: { display: "block", visibility: "hidden", minHeight: "24px", padding: "12px 14px" },
+    base: { display: "block", visibility: "hidden", minHeight: "24px", padding: "8px 12px" },
     variants: [],
   };
 
@@ -25,7 +25,7 @@ export class HexQuote extends HexElement {
         background: var(--hex-color-section);
         border-left: 3px solid var(--hex-quote-stripe);
         border-radius: var(--hex-radius-md);
-        padding: 12px 14px;
+        padding: var(--hex-space-2) var(--hex-space-3);
         color: var(--hex-fg-1);
         font-size: var(--hex-fs-md);
         line-height: var(--hex-line-normal);

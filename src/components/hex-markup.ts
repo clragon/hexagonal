@@ -81,6 +81,9 @@ hex-markup blockquote {
   background: var(--hex-bg-section);
   border-radius: var(--hex-radius-sm);
 }
+hex-markup hex-quote { margin: 0 0 var(--hex-space-3); }
+hex-markup blockquote > :first-child, hex-markup hex-quote > :first-child { margin-top: 0; }
+hex-markup blockquote > :last-child, hex-markup hex-quote > :last-child { margin-bottom: 0; }
 hex-markup pre {
   margin: 0 0 var(--hex-space-3);
   padding: var(--hex-space-3);
@@ -113,6 +116,7 @@ hex-markup[dense] p,
 hex-markup[dense] ul,
 hex-markup[dense] ol,
 hex-markup[dense] blockquote,
+hex-markup[dense] hex-quote,
 hex-markup[dense] pre { margin-bottom: var(--hex-space-2); }
 hex-markup[dense] h1, hex-markup[dense] h2, hex-markup[dense] h3,
 hex-markup[dense] h4, hex-markup[dense] h5, hex-markup[dense] h6 {
