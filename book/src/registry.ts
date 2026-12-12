@@ -126,10 +126,16 @@ export const components: ComponentEntry[] = [
         demo: '<div style="display:flex;gap:10px"><hex-card dense style="padding:10px">Dense</hex-card><hex-card flat style="padding:10px">Flat</hex-card></div>',
         surface: "page",
       },
+      {
+        text: "Set **interactive** and wrap the card in a link when the whole card opens something, such as a user or a job run. The link keeps the navigation and the card shows hover, press and focus.",
+        demo: '<a href="#card" style="max-width:320px"><hex-card interactive dense><strong>velvet_otter</strong><br>1,204 posts</hex-card></a>',
+        surface: "page",
+      },
     ],
     props: [
       { name: "dense", kind: "boolean", default: false, description: "Drops padding to 16px for dense data." },
       { name: "flat", kind: "boolean", default: false, description: "Removes texture and shadow for nested cards." },
+      { name: "interactive", kind: "boolean", default: false, description: "Adds hover, press and focus states for a card inside a link." },
     ],
   },
   {
