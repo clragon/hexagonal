@@ -17,6 +17,8 @@ export abstract class HexFormElement extends HexElement {
 
   @state() private formDisabled = false;
 
+  private customMessage = "";
+
   protected readonly internals: ElementInternals;
 
   constructor() {
@@ -59,6 +61,7 @@ export abstract class HexFormElement extends HexElement {
   }
 
   setCustomValidity(message: string): void {
+    this.customMessage = message;
     this.syncValidity(message || undefined);
   }
 
@@ -73,7 +76,7 @@ export abstract class HexFormElement extends HexElement {
 
   protected commit(custom?: string): void {
     this.internals.setFormValue(this.formValue());
-    this.syncValidity(custom);
+    this.syncValidity(custom ?? (this.customMessage || undefined));
   }
 
   protected syncValidity(custom?: string): void {

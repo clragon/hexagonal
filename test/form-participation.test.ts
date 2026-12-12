@@ -146,6 +146,19 @@ test("a disabled fieldset disables the controls inside it until it is enabled ag
   expect(entries(f)).toEqual({ a: "" });
 });
 
+test("a custom validity message holds until it is cleared", async () => {
+  const f = await form(`<hex-input name="a"></hex-input>`);
+  const input = f.querySelector("hex-input") as HexInput;
+
+  input.setCustomValidity("Taken");
+  input.value = "changed";
+  await input.updateComplete;
+  expect([input.checkValidity(), input.validationMessage]).toEqual([false, "Taken"]);
+
+  input.setCustomValidity("");
+  expect(input.checkValidity()).toBe(true);
+});
+
 test("every control reports the form it belongs to", async () => {
   const f = await form(
     `<hex-input name="a"></hex-input><hex-select name="b"><option value="x">X</option></hex-select><hex-autocomplete name="c"></hex-autocomplete>`,
