@@ -51,7 +51,7 @@ export class HexCheckbox extends HexFormElement {
         background: var(--hex-color-primary);
         border-color: var(--hex-color-primary);
       }
-      :host([disabled]) {
+      :host(:disabled) {
         opacity: 0.4;
         pointer-events: none;
       }
@@ -92,7 +92,7 @@ export class HexCheckbox extends HexFormElement {
   }
 
   private onToggle = () => {
-    if (this.disabled) return;
+    if (this.isDisabled) return;
     this.checked = !this.checked;
     this.commit();
     this.dispatchEvent(
@@ -115,7 +115,7 @@ export class HexCheckbox extends HexFormElement {
   }
 
   private readonly onHostClick = (e: Event): void => {
-    if (this.disabled || e.composedPath()[0] !== this) return;
+    if (this.isDisabled || e.composedPath()[0] !== this) return;
     this.renderRoot.querySelector("input")?.click();
   };
 
@@ -125,7 +125,7 @@ export class HexCheckbox extends HexFormElement {
         <input
           type="checkbox"
           .checked=${this.checked}
-          ?disabled=${this.disabled}
+          ?disabled=${this.isDisabled}
           ?required=${this.required}
           @change=${this.onToggle}
         />

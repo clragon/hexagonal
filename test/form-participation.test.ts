@@ -123,16 +123,27 @@ test("resetting the form clears every control", async () => {
   expect(entries(f)).toEqual({ a: "", b: "" });
 });
 
-test("a disabled fieldset disables the controls inside it", async () => {
-  const f = await form(`<fieldset><hex-input name="a"></hex-input></fieldset>`);
-  const input = f.querySelector("hex-input") as HexInput;
+const settle = () => new Promise((r) => setTimeout(r));
+
+test("a disabled fieldset disables the controls inside it until it is enabled again", async () => {
+  const f = await form(
+    `<fieldset><hex-input name="a"></hex-input><hex-input name="b" disabled></hex-input></fieldset>`,
+  );
+  const [free, own] = f.querySelectorAll("hex-input") as NodeListOf<HexInput>;
+  if (!free || !own) throw new Error("missing inputs");
   const fieldset = f.querySelector("fieldset") as HTMLFieldSetElement;
+  const native = (el: HexInput) => (el.renderRoot.querySelector("input") as HTMLInputElement).disabled;
 
-  expect(input.disabled).toBe(false);
   fieldset.disabled = true;
-  await input.updateComplete;
+  await settle();
+  expect([free.matches(":disabled"), native(free), getComputedStyle(free).opacity]).toEqual([true, true, "0.55"]);
+  expect(entries(f)).toEqual({});
 
-  expect(input.disabled).toBe(true);
+  fieldset.disabled = false;
+  await settle();
+  expect([free.matches(":disabled"), native(free), free.hasAttribute("disabled")]).toEqual([false, false, false]);
+  expect([own.matches(":disabled"), native(own)]).toEqual([true, true]);
+  expect(entries(f)).toEqual({ a: "" });
 });
 
 test("every control reports the form it belongs to", async () => {

@@ -79,7 +79,7 @@ export class HexSwitch extends HexFormElement {
       input:focus-visible + .track {
         box-shadow: var(--hex-shadow-focus);
       }
-      :host([disabled]) {
+      :host(:disabled) {
         opacity: 0.4;
         pointer-events: none;
       }
@@ -108,7 +108,7 @@ export class HexSwitch extends HexFormElement {
   }
 
   private onToggle = () => {
-    if (this.disabled) return;
+    if (this.isDisabled) return;
     this.checked = !this.checked;
     this.commit();
     this.dispatchEvent(
@@ -131,7 +131,7 @@ export class HexSwitch extends HexFormElement {
   }
 
   private readonly onHostClick = (e: Event): void => {
-    if (this.disabled || e.composedPath()[0] !== this) return;
+    if (this.isDisabled || e.composedPath()[0] !== this) return;
     this.renderRoot.querySelector("input")?.click();
   };
 
@@ -144,7 +144,7 @@ export class HexSwitch extends HexFormElement {
           name=${this.name}
           .value=${this.value}
           .checked=${this.checked}
-          ?disabled=${this.disabled}
+          ?disabled=${this.isDisabled}
           ?required=${this.required}
           @change=${this.onToggle}
         />

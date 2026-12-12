@@ -203,7 +203,7 @@ export class HexAutocomplete extends HexFieldElement {
 
   private async search(): Promise<void> {
     const input = this._input;
-    if (!input || this.disabled) return;
+    if (!input || this.isDisabled) return;
 
     const typed = input.value;
     const caret = input.selectionStart ?? typed.length;
@@ -430,7 +430,7 @@ export class HexAutocomplete extends HexFieldElement {
           aria-activedescendant=${ifDefined(this.activeId)}
           aria-describedby=${ifDefined(this.describedBy)}
           aria-invalid=${this.error ? "true" : "false"}
-          ?disabled=${this.disabled}
+          ?disabled=${this.isDisabled}
           ?required=${this.required}
           @input=${this.onInput}
           @keydown=${this.onKeydown}

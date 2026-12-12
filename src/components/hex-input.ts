@@ -103,7 +103,7 @@ export class HexInput extends HexFieldElement {
           type=${this.type}
           name=${this.name}
           placeholder=${this.placeholder}
-          ?disabled=${this.disabled}
+          ?disabled=${this.isDisabled}
           ?required=${this.required}
           ?readonly=${this.readOnly}
           pattern=${ifDefined(this.pattern)}

@@ -53,7 +53,7 @@ export class HexRadio extends HexFormElement {
         border-color: var(--hex-color-primary);
         background: var(--hex-fg-on-primary);
       }
-      :host([disabled]) {
+      :host(:disabled) {
         opacity: 0.4;
         pointer-events: none;
       }
@@ -90,7 +90,7 @@ export class HexRadio extends HexFormElement {
   }
 
   private onSelect = () => {
-    if (this.disabled || this.checked) return;
+    if (this.isDisabled || this.checked) return;
     this.checked = true;
     this.commit();
     this.dispatchEvent(
@@ -113,7 +113,7 @@ export class HexRadio extends HexFormElement {
   }
 
   private readonly onHostClick = (e: Event): void => {
-    if (this.disabled || e.composedPath()[0] !== this) return;
+    if (this.isDisabled || e.composedPath()[0] !== this) return;
     this.renderRoot.querySelector("input")?.click();
   };
 
@@ -125,7 +125,7 @@ export class HexRadio extends HexFormElement {
           name=${this.name}
           .value=${this.value}
           .checked=${this.checked}
-          ?disabled=${this.disabled}
+          ?disabled=${this.isDisabled}
           ?required=${this.required}
           @change=${this.onSelect}
         />

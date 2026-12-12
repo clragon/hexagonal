@@ -1,4 +1,4 @@
-import { property } from "lit/decorators.js";
+import { property, state } from "lit/decorators.js";
 import { HexElement } from "./base.js";
 
 type NativeControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -15,6 +15,8 @@ export abstract class HexFormElement extends HexElement {
   @property({ type: Boolean, reflect: true }) disabled = false;
   @property({ type: Boolean, reflect: true }) required = false;
 
+  @state() private formDisabled = false;
+
   protected readonly internals: ElementInternals;
 
   constructor() {
@@ -27,6 +29,10 @@ export abstract class HexFormElement extends HexElement {
   protected abstract formValue(): string | File | FormData | null;
 
   protected abstract resetValue(): void;
+
+  protected get isDisabled(): boolean {
+    return this.disabled || this.formDisabled;
+  }
 
   get form(): HTMLFormElement | null {
     return this.internals.form;
@@ -62,7 +68,7 @@ export abstract class HexFormElement extends HexElement {
   }
 
   formDisabledCallback(disabled: boolean): void {
-    this.disabled = disabled;
+    this.formDisabled = disabled;
   }
 
   protected commit(custom?: string): void {

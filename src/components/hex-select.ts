@@ -168,7 +168,7 @@ export class HexSelect extends HexFieldElement {
   }
 
   private open(focus: "selected" | "first" | "last" = "selected"): void {
-    if (this.expanded || this.disabled) return;
+    if (this.expanded || this.isDisabled) return;
     if (this._field) {
       this._popover?.style.setProperty("--_hex-select-width", `${this._field.offsetWidth}px`);
     }
@@ -318,7 +318,7 @@ export class HexSelect extends HexFieldElement {
           aria-describedby=${ifDefined(this.describedBy)}
           aria-invalid=${this.error ? "true" : "false"}
           aria-labelledby=${ifDefined(this.label ? "label trigger" : undefined)}
-          ?disabled=${this.disabled}
+          ?disabled=${this.isDisabled}
           @click=${this.onButtonClick}
           @keydown=${this.onKeydown}
         >
@@ -332,7 +332,7 @@ export class HexSelect extends HexFieldElement {
           tabindex="-1"
           aria-hidden="true"
           name=${this.name}
-          ?disabled=${this.disabled}
+          ?disabled=${this.isDisabled}
           ?required=${this.required}
         >
           <option value="" ?selected=${!this.value}></option>

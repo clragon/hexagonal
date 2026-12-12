@@ -73,7 +73,7 @@ export const fieldStyles = css`
   .error {
     color: var(--hex-color-danger);
   }
-  :host([disabled]) {
+  :host(:disabled) {
     opacity: 0.55;
     pointer-events: none;
   }

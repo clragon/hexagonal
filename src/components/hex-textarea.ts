@@ -146,7 +146,7 @@ export class HexTextarea extends HexFieldElement {
           rows=${this.rows}
           name=${this.name}
           placeholder=${this.placeholder}
-          ?disabled=${this.disabled}
+          ?disabled=${this.isDisabled}
           ?required=${this.required}
           ?readonly=${this.readOnly}
           minlength=${ifDefined(this.minLength)}
