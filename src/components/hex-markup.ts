@@ -1,6 +1,7 @@
 import { html } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { HexElement } from "../shared/base.js";
+import { adoptLightStyles } from "../shared/light-styles.js";
 
 const STYLE_ID = "hex-markup-styles";
 
@@ -124,33 +125,8 @@ hex-markup[dense] h4, hex-markup[dense] h5, hex-markup[dense] h6 {
 }
 `;
 
-let sheet: CSSStyleSheet | undefined;
-
-function proseSheet(): CSSStyleSheet | undefined {
-  if (typeof CSSStyleSheet === "undefined" || !("replaceSync" in CSSStyleSheet.prototype))
-    return undefined;
-  if (!sheet) {
-    sheet = new CSSStyleSheet();
-    sheet.replaceSync(proseCss);
-  }
-  return sheet;
-}
-
 export function registerMarkupStyles(root: Document | ShadowRoot): void {
-  const constructed = proseSheet();
-  if (constructed && "adoptedStyleSheets" in root) {
-    if (!root.adoptedStyleSheets.includes(constructed)) {
-      root.adoptedStyleSheets = [...root.adoptedStyleSheets, constructed];
-    }
-    return;
-  }
-  const doc = root instanceof Document ? root : root.ownerDocument;
-  const host = root instanceof Document ? root.head : root;
-  if (!doc || (root instanceof Document && doc.getElementById(STYLE_ID))) return;
-  const style = doc.createElement("style");
-  style.id = STYLE_ID;
-  style.textContent = proseCss;
-  host.appendChild(style);
+  adoptLightStyles(root, STYLE_ID, proseCss);
 }
 
 @customElement("hex-markup")
