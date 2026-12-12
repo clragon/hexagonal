@@ -23,7 +23,8 @@
     },
     "./tokens.css": "./dist/hexagonal-tokens.css",
     "./preflight.css": "./dist/hexagonal-preflight.css",
-    "./fonts.css": "./dist/hexagonal-fonts.css"
+    "./fonts.css": "./dist/hexagonal-fonts.css",
+    "./text.css": "./dist/hexagonal-text.css"
   },
   "files": [
     "dist/hexagonal.js",
@@ -32,6 +33,7 @@
     "dist/hexagonal-tokens.css",
     "dist/hexagonal-fonts.css",
     "dist/hexagonal-preflight.css",
+    "dist/hexagonal-text.css",
     "dist/types"
   ],
   "engines": {

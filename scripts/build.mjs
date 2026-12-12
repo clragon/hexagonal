@@ -109,6 +109,11 @@ if (watch) {
     readFileSync(resolve(root, "assets/preflight.css"), "utf8"),
   );
 
+  writeFileSync(
+    resolve(root, "dist/hexagonal-text.css"),
+    readFileSync(resolve(root, "assets/text.css"), "utf8"),
+  );
+
   const tokensBundle = resolve(root, "dist/.tokens.mjs");
   await build({
     entryPoints: [resolve(root, "src/shared/tokens.ts")],
@@ -130,7 +135,7 @@ if (watch) {
   });
 
   console.log(
-    "[esbuild] built dist/hexagonal.js + .min.js + hexagonal-tokens.css + hexagonal-fonts.css + book-fonts.css + hexagonal-preflight.css + book.js",
+    "[esbuild] built dist/hexagonal.js + .min.js + hexagonal-tokens.css + hexagonal-fonts.css + book-fonts.css + hexagonal-preflight.css + hexagonal-text.css + book.js",
   );
 
   console.log("[tsc] emitting .d.ts ...");

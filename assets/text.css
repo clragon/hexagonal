@@ -1,0 +1,53 @@
+:where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-weight: var(--hex-font-weight-bold);
+  line-height: var(--hex-line-tight);
+}
+
+:where(h1) {
+  font-size: var(--hex-fs-h1);
+}
+
+:where(h2) {
+  font-size: var(--hex-fs-h2);
+}
+
+:where(h3) {
+  font-size: var(--hex-fs-h3);
+}
+
+:where(h4) {
+  font-size: var(--hex-fs-h4);
+}
+
+:where(h5) {
+  font-size: var(--hex-fs-h5);
+}
+
+:where(h6) {
+  font-size: var(--hex-fs-h6);
+}
+
+:where(p) {
+  margin: 0;
+  font-size: var(--hex-fs-md);
+  line-height: var(--hex-line-normal);
+}
+
+:where(small) {
+  font-size: var(--hex-fs-sm);
+  color: var(--hex-fg-2);
+}
+
+:where(code) {
+  font-family: var(--hex-font-mono);
+  font-size: 0.92em;
+  background: var(--hex-bg-sunken);
+  padding: 1px 4px;
+  border-radius: var(--hex-radius-sm);
+}
+
+:where(pre code) {
+  background: none;
+  padding: 0;
+}

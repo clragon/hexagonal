@@ -38,6 +38,13 @@ with the font installed.
 <link rel="stylesheet" href="https://libs.cdn.clynamic.net/hexagonal/0.6.0/hexagonal-fonts.css" />
 ```
 
+The text stylesheet sets plain `h1` to `h6`, `p`, `small` and `code` in the type
+scale. Its rules have zero specificity, so any other style overrides them.
+
+```html
+<link rel="stylesheet" href="https://libs.cdn.clynamic.net/hexagonal/0.6.0/hexagonal-text.css" />
+```
+
 ## Components
 
 | Group | Components |
