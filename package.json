@@ -24,7 +24,17 @@
     "./tokens.css": "./dist/hexagonal-tokens.css",
     "./preflight.css": "./dist/hexagonal-preflight.css",
     "./fonts.css": "./dist/hexagonal-fonts.css",
-    "./text.css": "./dist/hexagonal-text.css"
+    "./text.css": "./dist/hexagonal-text.css",
+    "./react": {
+      "types": "./dist/types/react.d.ts"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "react": [
+        "dist/types/react.d.ts"
+      ]
+    }
   },
   "files": [
     "dist/hexagonal.js",
@@ -34,6 +44,7 @@
     "dist/hexagonal-fonts.css",
     "dist/hexagonal-preflight.css",
     "dist/hexagonal-text.css",
+    "dist/custom-elements.json",
     "dist/types"
   ],
   "engines": {
@@ -43,6 +54,7 @@
     "build": "node scripts/build.mjs",
     "build:watch": "node scripts/build.mjs --watch",
     "build:types": "tsc -p tsconfig.build.json",
+    "build:jsx": "node scripts/jsx.mjs",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.book.json --noEmit && tsc -p tsconfig.test.json --noEmit",
     "fmt": "oxfmt src scripts",
     "fmt:check": "oxfmt --check src scripts",
@@ -57,16 +69,19 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:preflight": "npm run build && vitest run --config vitest.preflight.config.ts",
-    "test:all": "npm run test && npm run test:preflight",
+    "test:jsx": "npm run build && tsc -p tsconfig.jsx.json",
+    "test:all": "npm run test && npm run test:preflight && npm run test:jsx",
     "test:mutation": "stryker run"
   },
   "dependencies": {
     "lit": "^3.2.1"
   },
   "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
     "@stryker-mutator/core": "^10.0.0",
     "@stryker-mutator/vitest-runner": "^10.0.0",
     "@types/node": "^22.9.0",
+    "@types/react": "^19.3.3",
     "@vitest/browser": "^5.0.0",
     "@vitest/browser-playwright": "^5.0.0",
     "esbuild": "^0.28.0",
@@ -77,5 +92,6 @@
     "typescript": "^5.6.3",
     "vite": "^8.0.0",
     "vitest": "^5.0.0"
-  }
+  },
+  "customElements": "dist/custom-elements.json"
 }

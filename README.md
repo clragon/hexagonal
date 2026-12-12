@@ -45,6 +45,22 @@ scale. Its rules have zero specificity, so any other style overrides them.
 <link rel="stylesheet" href="https://libs.cdn.clynamic.net/hexagonal/0.6.0/hexagonal-text.css" />
 ```
 
+## React
+
+React 19 sets properties and `on`-prefixed event listeners on custom elements.
+To type `<hex-*>` elements in JSX, import the React types once:
+
+```ts
+import type {} from "@clynamic/hexagonal/react";
+```
+
+```tsx
+<hex-toggle-group value={range} onhex-change={(e) => setRange(e.currentTarget.value)}>
+  <hex-toggle value="day">Day</hex-toggle>
+  <hex-toggle value="week">Week</hex-toggle>
+</hex-toggle-group>
+```
+
 ## Components
 
 | Group | Components |

@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "jsx": "react-jsx",
+    "skipLibCheck": false,
+    "types": []
+  },
+  "include": ["test/jsx/**/*.tsx"]
+}

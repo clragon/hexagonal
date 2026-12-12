@@ -147,4 +147,7 @@ if (watch) {
   });
   if (r.status !== 0) process.exit(r.status ?? 1);
   console.log("[tsc] dist/types/ ready");
+
+  const jsx = spawnSync(process.execPath, ["scripts/jsx.mjs"], { cwd: root, stdio: "inherit" });
+  if (jsx.status !== 0) process.exit(jsx.status ?? 1);
 }
