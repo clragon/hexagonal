@@ -38,6 +38,8 @@ import "./components/hex-switch.js";
 import "./components/hex-tag.js";
 import "./components/hex-textarea.js";
 import "./components/hex-time.js";
+import "./components/hex-toggle-group.js";
+import "./components/hex-toggle.js";
 import "./components/hex-tooltip.js";
 import "./components/hex-username.js";
 
@@ -124,5 +126,8 @@ export type { HexTagCategory } from "./components/hex-tag.js";
 export { HexTextarea } from "./components/hex-textarea.js";
 export { HexTime } from "./components/hex-time.js";
 export type { HexTimeFormat } from "./components/hex-time.js";
+export { HexToggleGroup } from "./components/hex-toggle-group.js";
+export type { HexToggleGroupSize } from "./components/hex-toggle-group.js";
+export { HexToggle } from "./components/hex-toggle.js";
 export { HexTooltip } from "./components/hex-tooltip.js";
 export { HexUsername } from "./components/hex-username.js";

@@ -510,6 +510,31 @@ hex-time:not(:defined) {
   visibility: hidden;
 }
 
+hex-toggle:not(:defined) {
+  display: inline-flex;
+  visibility: hidden;
+}
+
+hex-toggle-group:not(:defined) {
+  display: inline-flex;
+  vertical-align: middle;
+  visibility: hidden;
+  min-height: 34px;
+}
+
+hex-toggle-group[size="sm"]:not(:defined) {
+  min-height: 29px;
+}
+
+hex-toggle-group[size="lg"]:not(:defined) {
+  min-height: 41px;
+}
+
+hex-toggle-group[stretch]:not(:defined) {
+  display: flex;
+  width: 100%;
+}
+
 hex-username:not(:defined) {
   display: inline-flex;
   vertical-align: middle;

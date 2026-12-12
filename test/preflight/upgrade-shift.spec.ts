@@ -20,6 +20,10 @@ const CASES: Record<string, string> = {
     <hex-button size="lg">L</hex-button>
     <hex-button variant="raised">R</hex-button>
     <hex-button icon-only icon="search" aria-label="s"></hex-button>`,
+  "toggle groups of every size": `
+    <div><hex-toggle-group value="a"><hex-toggle value="a">A</hex-toggle><hex-toggle value="b">B</hex-toggle></hex-toggle-group></div>
+    <div><hex-toggle-group size="sm" multiple><hex-toggle value="a">A</hex-toggle></hex-toggle-group></div>
+    <div><hex-toggle-group size="lg" stretch><hex-toggle value="a">A</hex-toggle><hex-toggle value="b">B</hex-toggle></hex-toggle-group></div>`,
   "a radio group scales with its children": `
     <hex-radio-group label="T"><hex-radio value="a">A</hex-radio><hex-radio value="b">B</hex-radio></hex-radio-group>
     <hex-radio-group label="T"><hex-radio value="a">A</hex-radio><hex-radio value="b">B</hex-radio><hex-radio value="c">C</hex-radio></hex-radio-group>`,

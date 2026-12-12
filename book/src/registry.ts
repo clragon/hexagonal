@@ -478,6 +478,40 @@ export const components: ComponentEntry[] = [
     ],
   },
   {
+    tag: "hex-toggle-group",
+    title: "Toggle group",
+    group: "Form",
+    previewHeight: 140,
+    description:
+      "A row of segments for switching between a few views of the same content. One segment is chosen at a time, or any number with multiple.",
+    defaultSlot: `
+      <hex-toggle value="day">Day</hex-toggle>
+      <hex-toggle value="week">Week</hex-toggle>
+      <hex-toggle value="month">Month</hex-toggle>`,
+    usage: [
+      {
+        text: "Use a toggle group to switch what a view shows, such as the range of a chart. The choice applies on press, so a form choice that waits for submit belongs in a radio group.",
+        demo: '<hex-toggle-group aria-label="Range" value="week"><hex-toggle value="day">Day</hex-toggle><hex-toggle value="week">Week</hex-toggle><hex-toggle value="month">Month</hex-toggle></hex-toggle-group>',
+      },
+      {
+        text: "Set **multiple** to let any number of segments be pressed, such as filters that each show one kind of entry. The group then reports `values` in place of `value`.",
+        demo: `<hex-toggle-group aria-label="Levels" multiple values="warn,error"><hex-toggle value="info"><hex-icon name="info-circle"></hex-icon>Info</hex-toggle><hex-toggle value="warn"><hex-icon name="alert-triangle"></hex-icon>Warn</hex-toggle><hex-toggle value="error"><hex-icon name="alert-circle"></hex-icon>Error</hex-toggle></hex-toggle-group>`,
+      },
+      {
+        text: "Set **stretch** to fill the width of the container, with the segments sharing it evenly.",
+        demo: '<hex-toggle-group aria-label="Range" value="day" stretch><hex-toggle value="day">Day</hex-toggle><hex-toggle value="week">Week</hex-toggle><hex-toggle value="month">Month</hex-toggle></hex-toggle-group>',
+      },
+    ],
+    props: [
+      { name: "value", kind: "text", default: "week" },
+      { name: "multiple", kind: "boolean", default: false },
+      { name: "stretch", kind: "boolean", default: false },
+      { name: "size", kind: "select", options: ["sm", "md", "lg"], default: "md" },
+      { name: "required", kind: "boolean", default: false },
+      { name: "disabled", kind: "boolean", default: false },
+    ],
+  },
+  {
     tag: "hex-icon",
     title: "Icon",
     group: "Brand",

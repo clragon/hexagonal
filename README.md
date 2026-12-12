@@ -44,7 +44,7 @@ with the font installed.
 | --- | --- |
 | Surfaces | [`hex-card`][card] [`hex-dialog`][dialog] [`hex-page`][page] [`hex-section`][section] |
 | Layout | [`hex-divider`][divider] [`hex-skeleton`][skeleton] [`hex-spinner`][spinner] |
-| Form | [`hex-autocomplete`][autocomplete] [`hex-button`][button] [`hex-checkbox`][checkbox] [`hex-input`][input] [`hex-radio-group`][radio-group] [`hex-radio`][radio-group] [`hex-select`][select] [`hex-option`][select] [`hex-switch`][switch] [`hex-textarea`][textarea] |
+| Form | [`hex-autocomplete`][autocomplete] [`hex-button`][button] [`hex-checkbox`][checkbox] [`hex-input`][input] [`hex-radio-group`][radio-group] [`hex-radio`][radio-group] [`hex-select`][select] [`hex-option`][select] [`hex-switch`][switch] [`hex-textarea`][textarea] [`hex-toggle-group`][toggle-group] [`hex-toggle`][toggle-group] |
 | Overlay | [`hex-menu`][menu] [`hex-menu-item`][menu] [`hex-popover`][popover] [`hex-tooltip`][tooltip] |
 | Content | [`hex-alert`][alert] [`hex-code`][code] [`hex-markup`][markup] [`hex-quote`][quote] [`hex-spoiler`][spoiler] |
 | Tokens | [`hex-chip`][chip] [`hex-kbd`][kbd] [`hex-tag`][tag] |
@@ -79,6 +79,7 @@ with the font installed.
 [switch]: https://clragon.github.io/hexagonal/#switch
 [tag]: https://clragon.github.io/hexagonal/#tag
 [textarea]: https://clragon.github.io/hexagonal/#textarea
+[toggle-group]: https://clragon.github.io/hexagonal/#toggle-group
 [tooltip]: https://clragon.github.io/hexagonal/#tooltip
 [username]: https://clragon.github.io/hexagonal/#username
 

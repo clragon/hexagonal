@@ -3,6 +3,7 @@ import "../src/index.js";
 import type { HexInput } from "../src/components/hex-input.js";
 import type { HexSelect } from "../src/components/hex-select.js";
 import type { HexAutocomplete } from "../src/components/hex-autocomplete.js";
+import type { HexToggleGroup } from "../src/components/hex-toggle-group.js";
 
 const mounted: HTMLElement[] = [];
 
@@ -57,6 +58,38 @@ test("an autocomplete contributes its value", async () => {
   expect(entries(f)).toEqual({ tag: "wolf" });
 });
 
+test("a toggle group contributes its selected value", async () => {
+  const f = await form(
+    `<hex-toggle-group name="span"><hex-toggle value="day">Day</hex-toggle><hex-toggle value="week">Week</hex-toggle></hex-toggle-group>`,
+  );
+  const group = f.querySelector("hex-toggle-group") as HexToggleGroup;
+
+  group.value = "week";
+  await group.updateComplete;
+
+  expect(entries(f)).toEqual({ span: "week" });
+});
+
+test("a toggle group leaves out values that match no toggle", async () => {
+  const f = await form(
+    `<hex-toggle-group name="span" value="ghost"><hex-toggle value="day">Day</hex-toggle></hex-toggle-group><hex-toggle-group name="level" multiple values="ghost,info"><hex-toggle value="info">Info</hex-toggle></hex-toggle-group>`,
+  );
+
+  expect([...new FormData(f).entries()]).toEqual([["level", "info"]]);
+});
+
+test("a multiple toggle group contributes one entry per pressed toggle, in toggle order", async () => {
+  const f = await form(
+    `<hex-toggle-group name="level" multiple><hex-toggle value="info">Info</hex-toggle><hex-toggle value="warn">Warn</hex-toggle><hex-toggle value="error">Error</hex-toggle></hex-toggle-group>`,
+  );
+  const group = f.querySelector("hex-toggle-group") as HexToggleGroup;
+
+  group.values = ["error", "info"];
+  await group.updateComplete;
+
+  expect(new FormData(f).getAll("level")).toEqual(["info", "error"]);
+});
+
 test("an unnamed control contributes nothing", async () => {
   const f = await form(`<hex-input></hex-input>`);
   const input = f.querySelector("hex-input") as HexInput;
@@ -92,6 +125,22 @@ test("a required select blocks the form until a choice is made", async () => {
   expect(f.checkValidity()).toBe(true);
 });
 
+test("a required toggle group blocks the form until a toggle is picked", async () => {
+  const f = await form(
+    `<hex-toggle-group name="span" required value="ghost"><hex-toggle value="day">Day</hex-toggle></hex-toggle-group><hex-toggle-group name="optional"><hex-toggle value="day">Day</hex-toggle></hex-toggle-group>`,
+  );
+  const [group, optional] = f.querySelectorAll("hex-toggle-group") as NodeListOf<HexToggleGroup>;
+  if (!group || !optional) throw new Error("missing groups");
+
+  expect(optional.checkValidity()).toBe(true);
+  expect(f.checkValidity()).toBe(false);
+
+  group.value = "day";
+  await group.updateComplete;
+
+  expect(f.checkValidity()).toBe(true);
+});
+
 test("an error message makes the control invalid and is reported back", async () => {
   const f = await form(`<hex-input name="a"></hex-input>`);
   const input = f.querySelector("hex-input") as HexInput;
@@ -121,6 +170,23 @@ test("resetting the form clears every control", async () => {
   await Promise.all([input.updateComplete, select.updateComplete]);
 
   expect(entries(f)).toEqual({ a: "", b: "" });
+});
+
+test("resetting the form clears a toggle group", async () => {
+  const f = await form(
+    `<hex-toggle-group name="span"><hex-toggle value="day">Day</hex-toggle></hex-toggle-group><hex-toggle-group name="level" multiple><hex-toggle value="info">Info</hex-toggle></hex-toggle-group>`,
+  );
+  const [group, multiple] = f.querySelectorAll("hex-toggle-group") as NodeListOf<HexToggleGroup>;
+  if (!group || !multiple) throw new Error("missing groups");
+  group.value = "day";
+  multiple.values = ["info"];
+  await Promise.all([group.updateComplete, multiple.updateComplete]);
+  expect(entries(f)).toEqual({ span: "day", level: "info" });
+
+  f.reset();
+  await Promise.all([group.updateComplete, multiple.updateComplete]);
+
+  expect(entries(f)).toEqual({});
 });
 
 const settle = () => new Promise((r) => setTimeout(r));
